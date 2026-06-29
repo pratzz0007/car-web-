@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RoadRidge Cars</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b2f;
+      --text:#e7eefc;
+      --muted:#a9b7d6;
+      --brand:#4cc3ff;
+      --brand2:#7c5cff;
+      --good:#33d17a;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(76,195,255,.22), transparent 55%),
+        radial-gradient(900px 500px at 90% 10%, rgba(124,92,255,.22), transparent 55%),
+        radial-gradient(900px 500px at 50% 90%, rgba(51,209,122,.10), transparent 55%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 18px}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,18,32,.75), rgba(11,18,32,.35));
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(76,195,255,.9), rgba(124,92,255,.9));
+      box-shadow: 0 10px 30px rgba(76,195,255,.18);
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .logo svg{opacity:.95}
+
+    nav ul{list-style:none; display:flex; gap:18px; padding:0; margin:0; align-items:center}
+    nav a{
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:12px;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    nav a:hover{
+      color:var(--text);
+      background: rgba(255,255,255,.06);
+      transform: translateY(-1px);
+    }
+
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      border:0; cursor:pointer;
+      padding:10px 14px;
+      border-radius:14px;
+      font-weight:800;
+      letter-spacing:.2px;
+      transition: transform .15s, box-shadow .15s, background .15s;
+      display:inline-flex; align-items:center; gap:10px;
+      justify-content:center;
+      user-select:none;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(76,195,255,.95), rgba(124,92,255,.95));
+      box-shadow: 0 12px 30px rgba(124,92,255,.18);
+      color:#071020;
+    }
+    .btn-primary:hover{box-shadow: 0 16px 45px rgba(124,92,255,.28)}
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .btn-ghost:hover{background: rgba(255,255,255,.10)}
+
+    /* Hero */
+    .hero{
+      padding:48px 0 22px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr;}
+      nav ul{display:none}
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 180px at 20% 15%, rgba(76,195,255,.35), transparent 50%),
+                  radial-gradient(500px 180px at 80% 20%, rgba(124,92,255,.28), transparent 50%);
+      opacity:.7;
+      pointer-events:none;
+    }
+    .hero-card > *{position:relative}
+
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:7px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-weight:800;
+      font-size:13px;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand2));
+      box-shadow: 0 0 0 6px rgba(76,195,255,.12);
+    }
+
+    .hero h1{
+      margin:14px 0 10px;
+      font-size:48px;
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    @media (max-width: 520px){ .hero h1{font-size:36px} }
+    .hero p{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-weight:600;
+      line-height:1.5;
+    }
+
+    .specs{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin:18px 0 20px;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      min-width: 150px;
+    }
+    .pill b{display:block; font-size:14px}
+    .pill span{color:var(--muted); font-weight:700; font-size:12px}
+
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+
+    /* Side card */
+    .side{
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .side .photo{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(135deg, rgba(76,195,255,.20), rgba(124,92,255,.18)),
+        rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      min-height: 240px;
+    }
+    .car-svg{
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      opacity:.95;
+    }
+    .side .deal{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: var(--shadow);
+    }
+    .deal-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+    .deal h3{margin:0; font-size:16px; letter-spacing:.2px}
+    .deal .price{font-size:28px; font-weight:950; margin-top:6px}
+    .deal small{color:var(--muted); font-weight:700; display:block; margin-top:4px}
+
+    /* Sections */
+    section{padding:18px 0}
+    .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:12px}
+    .section-head h2{margin:0; font-size:22px}
+    .section-head p{margin:0; color:var(--muted); font-weight:650}
+
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    @media (max-width: 900px){ .grid-3{grid-template-columns:1fr;}}
+
+    .card{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(280px 120px at 20% 0%, rgba(76,195,255,.18), transparent 60%),
+                  radial-gradient(280px 120px at 80% 10%, rgba(124,92,255,.15), transparent 60%);
+      opacity:.7;
+      pointer-events:none;
+    }
+    .card > *{position:relative}
+
+    .car-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px}
+    .badge{
+      font-size:12px; font-weight:900;
+      padding:7px 10px; border-radius:999px;
+      background: rgba(76,195,255,.14);
+      border:1px solid rgba(76,195,255,.25);
+      color:#bfeaff;
+      white-space:nowrap;
+    }
+    .model{font-size:18px; font-weight:950; margin:2px 0}
+    .desc{color:var(--muted); font-weight:650; line-height:1.45; margin:0 0 12px}
+
+    .attrs{display:flex; flex-wrap:wrap; gap:8px}
+    .attr{
+      padding:8px 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color: var(--text);
+      font-weight:800;
+      font-size:12px;
+    }
+    .attr span{color:var(--muted); font-weight:800; margin-right:6px}
+
+    /* Testimonials */
+    .testimonials{display:grid; grid-template-columns: 1.15fr .85fr; gap:14px; align-items:stretch}
+    @media (max-width: 900px){ .testimonials{grid-template-columns:1fr;}}
+
+    .quote{
+      padding:18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .quote:before{
+      content:"“";
+      position:absolute;
+      top:-26px; left:12px;
+      font-size:120px;
+      color: rgba(76,195,255,.18);
+      font-weight:950;
+      line-height:1;
+    }
+    .quote p{margin:0; color:var(--text); font-weight:750; line-height:1.55; position:relative}
+    .quote .who{margin-top:14px; color:var(--muted); font-weight:800; display:flex; gap:10px; align-items:center; position:relative}
+    .avatar{
+      width:40px; height:40px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(76,195,255,.35), rgba(124,92,255,.35));
+      border:1px solid rgba(255,255,255,.12);
+      display:grid; place-items:center;
+      font-weight:950;
+    }
+
+    /* Contact */
+    .contact{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    @media (max-width: 900px){ .contact{grid-template-columns:1fr}}
+
+    form{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    label{display:block; font-weight:850; color: var(--muted); font-size:13px; margin:10px 0 6px}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      outline:none;
+      font-weight:750;
+    }
+    input:focus, textarea:focus, select:focus{border-color: rgba(76,195,255,.45); box-shadow: 0 0 0 4px rgba(76,195,255,.14)}
+    textarea{min-height:110px; resize: vertical}
+
+    .contact-aside{
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .contact-aside ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-weight:750; line-height:1.65}
+
+    /* Footer */
+    footer{padding:24px 0 40px; color:var(--muted); font-weight:700}
+    .footer-row{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center}
+
+    .toast{
+      position:fixed; right:16px; bottom:16px; z-index:50;
+      background: rgba(10,16,30,.85);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 16px;
+      padding:12px 14px;
+      color:var(--text);
+      box-shadow: 0 18px 60px rgba(0,0,0,.5);
+      display:none;
+      max-width: 360px;
+    }
+    .toast.show{display:block; animation: pop .18s ease-out}
+    @keyframes pop{from{transform: translateY(8px); opacity:.4} to{transform:translateY(0); opacity:1}}
+    .toast b{display:block; margin-bottom:4px}
+
+    /* Accessibility */
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand" aria-label="RoadRidge Cars">
+          <div class="logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 14.5L9 7.5H16L20 14.5V19H4V14.5Z" stroke="rgba(7,16,32,.95)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M8 19V16.5C8 15.12 9.12 14 10.5 14H13.5C14.88 14 16 15.12 16 16.5V19" stroke="rgba(7,16,32,.95)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span>RoadRidge Cars</span>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <ul>
+            <li><a href="#models">Models</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="cta">
+          <a class="btn btn-ghost" href="#contact" aria-label="Book a test drive">Test drive</a>
+          <a class="btn btn-primary" href="#models" aria-label="Explore cars">Explore</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero" aria-label="Hero">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="kicker"><span class="dot" aria-hidden="true"></span> New season deals • 2026 lineup</div>
+          <h1>Drive the next level.</h1>
+          <p>
+            A clean, modern car showroom frontend. Browse featured models, compare specs, and request a test drive—fast.
+          </p>
+
+          <div class="specs" role="list" aria-label="Highlights">
+            <div class="pill" role="listitem"><b>0-60 in ~4.9s</b><span>Performance package</span></div>
+            <div class="pill" role="listitem"><b>Range up to 342 mi</b><span>Efficient powertrain</span></div>
+            <div class="pill" role="listitem"><b>360° safety suite</b><span>Driver-assist tech</span></div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request a quote</a>
+            <a class="btn btn-ghost" href="#models">View featured cars</a>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="photo" aria-label="Car illustration">
+            <svg class="car-svg" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized car">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#4cc3ff" stop-opacity="0.9"/>
+                  <stop offset="1" stop-color="#7c5cff" stop-opacity="0.9"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#33d17a" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#4cc3ff" stop-opacity="0.12"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="900" height="500" fill="url(#g2)" opacity="0.85"/>
+              <path d="M180 290c25-55 62-105 120-118 90-20 208-18 318 10 48 12 74 38 96 78 9 16 33 22 48 22h26c14 0 25 11 25 25v24c0 14-11 25-25 25H170c-14 0-25-11-25-25v-26c0-13 10-24 23-25h12z" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+              <path d="M258 288c18-42 47-76 88-86 76-18 175-16 267 8 39 10 60 31 77 64" fill="none" stroke="url(#g1)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M350 250c45-22 114-24 170-8 20 6 35 14 50 25" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M275 300h380" stroke="rgba(255,255,255,0.28)" stroke-width="6" stroke-linecap="round"/>
+              <rect x="360" y="200" width="180" height="110" rx="34" fill="rgba(0,0,0,0.25)" stroke="rgba(255,255,255,0.22)" stroke-width="3"/>
+              <path d="M390 225c30-12 75-13 105-2" stroke="rgba(76,195,255,0.45)" stroke-width="6" stroke-linecap="round"/>
+
+              <circle cx="295" cy="360" r="55" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
+              <circle cx="295" cy="360" r="26" fill="rgba(255,255,255,0.06)" stroke="rgba(76,195,255,0.45)" stroke-width="3"/>
+              <circle cx="635" cy="360" r="55" fill="rgba(0,0,0,0.35)" stroke="rgba(255,255,255,0.25)" stroke-width="3"/>
+              <circle cx="635" cy="360" r="26" fill="rgba(255,255,255,0.06)" stroke="rgba(124,92,255,0.45)" stroke-width="3"/>
+
+              <path d="M160 400c120 0 240 0 360 0s240 0 360 0" stroke="rgba(255,255,255,0.12)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M235 334h40" stroke="rgba(255,255,255,0.25)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M625 334h40" stroke="rgba(255,255,255,0.25)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="deal" aria-label="Today's featured offer">
+            <div class="deal-top">
+              <div>
+                <h3>Featured: Nebula E-Line</h3>
+                <div class="price">$39,990</div>
+                <small>Includes fast-charge bundle • Limited stock</small>
+              </div>
+              <span class="badge">Save $4,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="models" aria-label="Car models">
+      <div class="section-head">
+        <div>
+          <h2>Featured models</h2>
+          <p>Three picks with clean comparison-style specs.</p>
+        </div>
+        <a class="btn btn-ghost" href="#contact">Ask about availability</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="car-top">
+            <div>
+              <div class="model">Nebula E-Line</div>
+              <p class="desc">Electric comfort with crisp acceleration and a quiet cabin.</p>
+            </div>
+            <span class="badge">Electric</span>
+          </div>
+          <div class="attrs" aria-label="Specs">
+            <div class="attr"><span>0-60</span>4.9s</div>
+            <div class="attr"><span>Range</span>342 mi</div>
+            <div class="attr"><span>Drive</span>RWD</div>
+            <div class="attr"><span>Charge</span>10–80% 23m</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="car-top">
+            <div>
+              <div class="model">AeroSport GT</div>
+              <p class="desc">Sport tuned suspension for confident handling and daily thrills.</p>
+            </div>
+            <span class="badge" style="background:rgba(124,92,255,.14);border-color:rgba(124,92,255,.25);color:#e3d9ff;">Hybrid</span>
+          </div>
+          <div class="attrs" aria-label="Specs">
+            <div class="attr"><span>0-60</span>5.6s</div>
+            <div class="attr"><span>MPG-eq</span>56</div>
+            <div class="attr"><span>Drive</span>AWD</div>
+            <div class="attr"><span>Safety</span>360°</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="car-top">
+            <div>
+              <div class="model">TrailRunner X</div>
+              <p class="desc">Built for weekends: roomy cabin, tough stance, easy tech.</p>
+            </div>
+            <span class="badge" style="background:rgba(51,209,122,.12);border-color:rgba(51,209,122,.22);color:#b8f7d6;">SUV</span>
+          </div>
+          <div class="attrs" aria-label="Specs">
+            <div class="attr"><span>0-60</span>6.3s</div>
+            <div class="attr"><span>Towing</span>5,000 lb</div>
+            <div class="attr"><span>Seats</span>7</div>
+            <div class="attr"><span>Modes</span>Snow/Sand</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="reviews" aria-label="Customer reviews">
+      <div class="section-head">
+        <div>
+          <h2>What drivers say</h2>
+          <p>Short testimonial block (frontend-only).</p>
+        </div>
+      </div>
+
+      <div class="testimonials">
+        <div class="quote">
+          <p>
+            Fast checkout, clear specs, and the site feels premium. I booked a test drive in under a minute.
+          </p>
+          <div class="who">
+            <div class="avatar" aria-hidden="true">MR</div>
+            <div>
+              <div style="font-weight:950; color:var(--text);">Maya R.</div>
+              <div style="font-size:13px;">Nebula E-Line • 2026 buyer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:18px;">
+          <div class="model" style="margin-top:0;">Why this layout works</div>
+          <p class="desc" style="margin-bottom:0;">
+            Sticky header, responsive grids, and lightweight styling—ideal for a simple car dealership frontend.
+          </p>
+          <div class="attrs" style="margin-top:14px;">
+            <div class="attr"><span>UX</span>Quick CTA</div>
+            <div class="attr"><span>Mobile</span>1-column stacks</div>
+            <div class="attr"><span>Style</span>Modern gradients</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-label="Contact">
+      <div class="section-head">
+        <div>
+          <h2>Book a test drive</h2>
+          <p>Frontend form with a simple success toast.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <form id="contactForm" autocomplete="on">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Alex Johnson" required />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="alex@email.com" required />
+
+          <label for="model">Interested model</label>
+          <select id="model" name="model" required>
+            <option value="Nebula E-Line">Nebula E-Line</option>
+            <option value="AeroSport GT">AeroSport GT</option>
+            <option value="TrailRunner X">TrailRunner X</option>
+          </select>
+
+          <label for="message">Notes</label>
+          <textarea id="message" name="message" placeholder="Any questions? preferred date/time?" ></textarea>
+
+          <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-primary" type="submit">Send request</button>
+            <a class="btn btn-ghost" href="#models">Back to models</a>
+          </div>
+        </form>
+
+        <aside class="contact-aside">
+          <div class="model" style="margin-top:0; font-size:18px;">RoadRidge Showroom</div>
+          <p class="desc" style="margin-top:8px;">
+            Drop by or schedule online. We’ll follow up with available time slots.
+          </p>
+          <ul>
+            <li><b>Hours:</b> Mon–Sat, 9am–7pm</li>
+            <li><b>Location:</b> 1200 Aurora Ave</li>
+            <li><b>Response:</b> within 1 business day</li>
+          </ul>
+          <div style="margin-top:14px;">
+            <div class="attr" style="width:fit-content;"><span style="color:var(--muted)">Status</span> Accepting bookings</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-row">
+        <div>© <span id="year"></span> RoadRidge Cars. Frontend demo.</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="#models">Models</a>
+          <span aria-hidden="true">•</span>
+          <a href="#contact">Test drive</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <b>Request received</b>
+    <span id="toastText">We’ll email you soon.</span>
+  </div>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    yearEl.textContent = new Date().getFullYear();
+
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    function showToast(message){
+      toastText.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const model = document.getElementById('model').value;
+      showToast(`Thanks ${name}! We'll contact ${email} about the ${model}.`);
+      form.reset();
+      document.getElementById('model').value = 'Nebula E-Line';
+    });
+  </script>
+</body>
+</html>
+
